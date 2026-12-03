@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>메뉴판 번역·재료 분석기 (MenuLens)</title>
+  <link rel="stylesheet" href="./web/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sticky-head">
+      <header class="top-bar">
+        <div>
+          <h1 data-i18n="appTitle">메뉴판 번역기</h1>
+          <p class="subtitle" data-i18n="appSubtitle">한국어 메뉴 재료·알레르기·다국어 가이드</p>
+        </div>
+        <div class="top-actions">
+          <div id="langButtons" class="lang-group" role="group" aria-label="표시 언어 선택" data-i18n-aria="langAria">
+            <button type="button" class="lang-btn" data-lang="ko" lang="ko" aria-pressed="true">한국어</button>
+            <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">English</button>
+            <button type="button" class="lang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+            <button type="button" class="lang-btn" data-lang="zh" lang="zh" aria-pressed="false">中文</button>
+          </div>
+        </div>
+      </header>
+      <div class="disclaimer-banner" data-disclaimer role="note">
+        <strong>식당에 확인하세요.</strong> 알레르기·할랄 정보는 참고용 분석 결과입니다. 주문 전 반드시 식당 직원에게 확인하세요.
+      </div>
+    </div>
+
+    <div id="serverStatus" class="status-bar status-online" role="status" data-i18n="statusChecking">
+      서비스 상태 확인 중...
+    </div>
+
+    <nav class="tab-nav" role="tablist" aria-label="화면 구분" data-i18n-aria="tabsAria">
+      <button type="button" class="tab-btn active" role="tab" id="tabbtn-scan" aria-controls="tab-scan" aria-selected="true" data-tab="scan" data-i18n="tabScan">스캔·분석</button>
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-filter" aria-controls="tab-filter" aria-selected="false" data-tab="filter" data-i18n="tabFilter">식단·알레르기</button>
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-history" aria-controls="tab-history" aria-selected="false" data-tab="history" data-i18n="tabHistory">기록·즐겨찾기</button>
+    </nav>
+
+    <main id="tab-scan" class="tab-panel active" role="tabpanel" aria-labelledby="tabbtn-scan">
+      <section class="card" aria-labelledby="h-photo">
+        <h2 class="section-title" id="h-photo" data-i18n="secPhoto">1. 메뉴판 사진 올리기 (서버 미전송 · 기기 내부 처리)</h2>
+        <div class="upload-actions">
+          <label class="btn btn-primary">
+            <span data-i18n="btnCamera">카메라 촬영</span>
+            <input type="file" id="cameraInput" accept="image/*" capture="environment" class="visually-hidden-input" />
+          </label>
+          <label class="btn btn-secondary">
+            <span data-i18n="btnGallery">갤러리 선택 (JPG·PNG·HEIC)</span>
+            <input type="file" id="galleryInput" accept="image/jpeg,image/png,image/heic,image/heif,image/*,.heic,.heif" class="visually-hidden-input" />
+          </label>
+        </div>
+
+        <div class="sample-img-bar">
+          <span class="sample-img-label" data-i18n="sampleImgLabel">발표·테스트용 메뉴판 사진:</span>
+          <div class="sample-img-btns">
+            <button type="button" class="btn btn-ghost btn-small sample-img-btn" data-sample="./samples/sample_bunsik.png" data-i18n="btnSampleBunsik">분식 메뉴판 불러오기</button>
+            <button type="button" class="btn btn-ghost btn-small sample-img-btn" data-sample="./samples/sample_hansik.png" data-i18n="btnSampleHansik">한식 메뉴판 불러오기</button>
+          </div>
+        </div>
+
+        <p id="imageError" class="error-box hidden" role="alert"></p>
+
+        <div id="previewBox" class="preview-box hidden">
+          <div class="canvas-wrap">
+            <canvas id="previewCanvas" aria-label="메뉴판 사진 미리보기" data-i18n-aria="previewAria"></canvas>
+          </div>
+          <p id="cropGuide" class="hint-text hidden" data-i18n="cropGuide">네 모서리의 파란 원을 메뉴판 모서리에 맞게 드래그한 뒤 '보정 적용'을 누르세요.</p>
+          <div class="preview-tools">
+            <button type="button" id="cropBtn" class="btn btn-secondary btn-small" data-i18n="btnCrop">모서리 맞추기</button>
+            <button type="button" id="cropApplyBtn" class="btn btn-primary btn-small hidden" data-i18n="btnCropApply">보정 적용</button>
+            <button type="button" id="cropResetBtn" class="btn btn-ghost btn-small hidden" data-i18n="btnCropReset">보정 취소·원본</button>
+            <button type="button" id="rotateBtn" class="btn btn-secondary btn-small" data-i18n="btnRotate">90° 회전</button>
+            <button type="button" id="enhanceBtn" class="btn btn-secondary btn-small" aria-pressed="false">글자 선명하게</button>
+            <button type="button" id="runOcrBtn" class="btn btn-primary btn-small" data-i18n="btnRunOcr">사진에서 글자 읽기</button>
+          </div>
+          <p id="ocrHint" class="hint-text" role="status"></p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-text">
+        <div class="row-between">
+          <h2 class="section-title" id="h-text" data-i18n="secText">2. 인식된 메뉴 텍스트 (오타 직접 수정 가능)</h2>
+          <button type="button" id="loadSampleBtn" class="btn btn-ghost btn-small" data-i18n="btnSample">샘플 텍스트 넣기</button>
+        </div>
+        <label for="menuTextarea" class="visually-hidden" data-i18n="textLabel">메뉴 텍스트 (한 줄에 메뉴 1개)</label>
+        <textarea id="menuTextarea" rows="5" data-i18n-placeholder="textPlaceholder" placeholder="한 줄에 메뉴 1개씩 입력하거나 사진 OCR로 읽어오세요.&#10;예시:&#10;쌀떡볶이 5,000원&#10;불떡볶이 6,000원&#10;참치김밥 4,500원"></textarea>
+
+        <div id="lowConfBox" class="lowconf-box hidden">
+          <h3 class="lowconf-title" id="lowConfTitle"></h3>
+          <p class="hint-text" id="lowConfHint"></p>
+          <div id="lowConfList" class="lowconf-list"></div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="translateBtn" class="btn btn-primary btn-full" data-i18n="btnTranslate">메뉴 분석 및 번역하기</button>
+        </div>
+        <p id="translateStatus" class="hint-text" role="status" aria-live="polite"></p>
+        <p id="translateError" class="error-box hidden" role="alert"></p>
+      </section>
+
+      <section id="resultSection" class="hidden" aria-labelledby="h-result">
+        <div class="row-between result-header">
+          <h2 class="section-title" id="h-result"><span id="resultTitleText">3. 분석 결과</span> (<span id="resultCount">0</span>)</h2>
+          <label class="toggle-label">
+            <input type="checkbox" id="hideConflictToggle" />
+            <span id="hideConflictText">충돌 메뉴 숨기기</span>
+          </label>
+        </div>
+        <div id="activeFilterSummary" class="filter-summary"></div>
+        <div class="disclaimer-inline" data-disclaimer role="note"></div>
+        <div id="menuCardList"></div>
+      </section>
+
+      <p id="perfLine" class="perf-line" aria-hidden="true"></p>
+    </main>
+
+    <section id="tab-filter" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-filter">
+      <div class="card">
+        <h2 class="section-title" data-i18n="secDiet">식단 설정 (기기 로컬에 자동 저장)</h2>
+        <div class="radio-group" role="radiogroup" aria-label="식단 설정" data-i18n-aria="dietAria">
+          <label class="chip-option"><input type="radio" name="dietType" value="none" checked /> <span data-i18n="dietNone">제한 없음</span></label>
+          <label class="chip-option"><input type="radio" name="dietType" value="halal" /> <span data-i18n="dietHalalOpt">할랄 (돼지고기·주류 제외)</span></label>
+          <label class="chip-option"><input type="radio" name="dietType" value="vegetarian" /> <span data-i18n="dietVegOpt">채식 (육류·해산물 제외)</span></label>
+        </div>
+        <h2 class="section-title" style="margin-top:16px;" data-i18n="secAllergen">알레르기 유발 식품 (국내 표시 기준)</h2>
+        <div id="allergenGrid" class="allergen-grid"></div>
+      </div>
+    </section>
+
+    <section id="tab-history" class="tab-panel" role="tabpanel" aria-labelledby="tabbtn-history">
+      <div class="card">
+        <div class="row-between">
+          <h2 class="section-title" data-i18n="secFav">즐겨찾기 메뉴</h2>
+          <button type="button" id="clearFavBtn" class="btn btn-ghost btn-small" data-i18n="btnClearFav">전체 삭제</button>
+        </div>
+        <div id="favoriteList" class="simple-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <h2 class="section-title" data-i18n="secHistory">최근 분석 기록</h2>
+          <button type="button" id="clearHistoryBtn" class="btn btn-ghost btn-small" data-i18n="btnClearHistory">기록 지우기</button>
+        </div>
+        <div id="historyList" class="simple-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./web/seed_fallback.js"></script>
+  <script src="./web/i18n.js"></script>
+  <script src="./web/menu_parser.js"></script>
+  <script src="./web/app.js"></script>
+</body>
+</html>

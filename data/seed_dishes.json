@@ -1,0 +1,2192 @@
+{
+  "allergens": [
+    {
+      "code": "EGG",
+      "name_ko": "난류(달걀)",
+      "name_en": "Egg",
+      "name_zh": "蛋类",
+      "name_vi": "Trứng",
+      "name_ja": "卵"
+    },
+    {
+      "code": "MILK",
+      "name_ko": "우유",
+      "name_en": "Milk/Dairy",
+      "name_zh": "牛奶/乳制品",
+      "name_vi": "Sữa",
+      "name_ja": "乳・乳製品"
+    },
+    {
+      "code": "BUCKWHEAT",
+      "name_ko": "메밀",
+      "name_en": "Buckwheat",
+      "name_zh": "荞麦",
+      "name_vi": "Kiều mạch",
+      "name_ja": "そば"
+    },
+    {
+      "code": "PEANUT",
+      "name_ko": "땅콩",
+      "name_en": "Peanut",
+      "name_zh": "花生",
+      "name_vi": "Đậu phộng",
+      "name_ja": "落花生(ピーナッツ)"
+    },
+    {
+      "code": "SOY",
+      "name_ko": "대두(콩)",
+      "name_en": "Soybean",
+      "name_zh": "大豆",
+      "name_vi": "Đậu nành",
+      "name_ja": "大豆"
+    },
+    {
+      "code": "WHEAT",
+      "name_ko": "밀",
+      "name_en": "Wheat/Gluten",
+      "name_zh": "小麦",
+      "name_vi": "Lúa mì",
+      "name_ja": "小麦"
+    },
+    {
+      "code": "CRAB",
+      "name_ko": "게",
+      "name_en": "Crab",
+      "name_zh": "蟹",
+      "name_vi": "Cua",
+      "name_ja": "カニ"
+    },
+    {
+      "code": "SHRIMP",
+      "name_ko": "새우",
+      "name_en": "Shrimp",
+      "name_zh": "虾",
+      "name_vi": "Tôm",
+      "name_ja": "エビ"
+    },
+    {
+      "code": "PORK",
+      "name_ko": "돼지고기",
+      "name_en": "Pork",
+      "name_zh": "猪肉",
+      "name_vi": "Thịt lợn",
+      "name_ja": "豚肉"
+    },
+    {
+      "code": "CHICKEN",
+      "name_ko": "닭고기",
+      "name_en": "Chicken",
+      "name_zh": "鸡肉",
+      "name_vi": "Thịt gà",
+      "name_ja": "鶏肉"
+    },
+    {
+      "code": "BEEF",
+      "name_ko": "쇠고기",
+      "name_en": "Beef",
+      "name_zh": "牛肉",
+      "name_vi": "Thịt bò",
+      "name_ja": "牛肉"
+    },
+    {
+      "code": "SQUID",
+      "name_ko": "오징어",
+      "name_en": "Squid",
+      "name_zh": "鱿鱼",
+      "name_vi": "Mực",
+      "name_ja": "イカ"
+    },
+    {
+      "code": "SHELLFISH",
+      "name_ko": "조개류",
+      "name_en": "Shellfish",
+      "name_zh": "贝类",
+      "name_vi": "Động vật có vỏ",
+      "name_ja": "貝類"
+    },
+    {
+      "code": "SESAME",
+      "name_ko": "참깨",
+      "name_en": "Sesame",
+      "name_zh": "芝麻",
+      "name_vi": "Mè (vừng)",
+      "name_ja": "ごま"
+    }
+  ],
+  "dishes": [
+    {
+      "name_ko": "김치찌개",
+      "romanization": "Gimchi-jjigae",
+      "category": "찌개/국",
+      "spice_level": 2,
+      "ingredients": [
+        {
+          "name_ko": "김치",
+          "name_en": "Kimchi",
+          "diet_flags": [
+            "seafood"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "돼지고기",
+          "name_en": "Pork",
+          "diet_flags": [
+            "pork",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "두부",
+          "name_en": "Tofu",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "대파",
+          "name_en": "Green onion",
+          "diet_flags": [],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "PORK",
+        "SOY",
+        "SHRIMP"
+      ],
+      "translations": {
+        "en": {
+          "name": "Kimchi Stew",
+          "description": "Hot spicy stew boiled with aged kimchi, pork, and tofu. Usually served with rice."
+        },
+        "zh": {
+          "name": "泡菜汤 (泡菜锅)",
+          "description": "用熟成泡菜、猪肉和豆腐煮成的辣味热汤，通常配米饭食用。"
+        },
+        "vi": {
+          "name": "Canh Kim Chi (Gimchi-jjigae)",
+          "description": "Canh cay nóng nấu từ kim chi chua, thịt lợn và đậu phụ, thường ăn kèm cơm trắng."
+        },
+        "ja": {
+          "name": "キムチチゲ",
+          "description": "熟成した酸味の強いキムチと、豚肉や魚介類、豆腐、太めに切ったねぎなどを一緒に煮た辛口の鍋。"
+        },
+        "ko": {
+          "name": "김치찌개",
+          "description": "잘 익은 김치와 돼지고기, 두부, 대파를 넣고 얼큰하게 끓여낸 대표적인 한국식 찌개입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "된장찌개",
+      "romanization": "Doenjang-jjigae",
+      "category": "찌개/국",
+      "spice_level": 1,
+      "ingredients": [
+        {
+          "name_ko": "된장",
+          "name_en": "Fermented soybean paste",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "두부",
+          "name_en": "Tofu",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "애호박",
+          "name_en": "Zucchini",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "멸치육수/조개",
+          "name_en": "Anchovy/Clam broth",
+          "diet_flags": [
+            "seafood"
+          ],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "SOY",
+        "SHELLFISH"
+      ],
+      "translations": {
+        "en": {
+          "name": "Soybean Paste Stew",
+          "description": "Savory traditional stew made with fermented soybean paste, tofu, and vegetables."
+        },
+        "zh": {
+          "name": "大酱汤",
+          "description": "用韩国传统大酱、豆腐、西葫芦等蔬菜煮成的咸香热汤。"
+        },
+        "vi": {
+          "name": "Canh Tương Đậu (Doenjang-jjigae)",
+          "description": "Canh truyền thống đậm đà nấu từ tương đậu lên men, đậu phụ và rau củ."
+        },
+        "ja": {
+          "name": "テンジャンチゲ",
+          "description": "だし汁にテンジャン(味噌)を溶き、肉や魚介類、豆腐、エホバクなどを入れて煮た鍋。豊富な食材が混ざり合ったとろみのあるスープにご飯を混ぜて食べてもおいしい。"
+        },
+        "ko": {
+          "name": "된장찌개",
+          "description": "구수한 된장 육수에 두부, 애호박, 양파, 버섯 등을 넣고 끓인 담백한 한국 가정식 찌개입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "순두부찌개",
+      "romanization": "Sundubu-jjigae",
+      "category": "찌개/국",
+      "spice_level": 2,
+      "ingredients": [
+        {
+          "name_ko": "순두부",
+          "name_en": "Soft tofu",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "바지락/새우",
+          "name_en": "Clams & Shrimp",
+          "diet_flags": [
+            "seafood"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "달걀",
+          "name_en": "Egg",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 1
+        }
+      ],
+      "allergens": [
+        "SOY",
+        "SHELLFISH",
+        "SHRIMP",
+        "EGG"
+      ],
+      "translations": {
+        "en": {
+          "name": "Spicy Soft Tofu Stew",
+          "description": "Spicy red broth stew with silky soft tofu, seafood or pork, and a raw egg cracked on top."
+        },
+        "zh": {
+          "name": "嫩豆腐汤",
+          "description": "加入滑嫩豆腐、海鲜和鸡蛋煮成的微辣红汤。"
+        },
+        "vi": {
+          "name": "Canh Đậu Phụ Non Cay",
+          "description": "Canh cay nấu với đậu phụ non mềm mịn, hải sản và trứng gà."
+        },
+        "ja": {
+          "name": "スンドゥブチゲ",
+          "description": "土鍋におぼろ豆腐、牛肉、貝類、野菜を入れ、スープを加えて煮た鍋。卵を入れることもある。粉唐辛子を加えて辛口で食べるか、そのままあっさり風味で食べる。"
+        },
+        "ko": {
+          "name": "순두부찌개",
+          "description": "부드러운 순두부와 해산물 또는 돼지고기, 달걀을 매콤한 양념 국물에 끓여낸 찌개입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "부대찌개",
+      "romanization": "Budae-jjigae",
+      "category": "찌개/국",
+      "spice_level": 2,
+      "ingredients": [
+        {
+          "name_ko": "햄/소시지",
+          "name_en": "Ham & Sausage (Pork)",
+          "diet_flags": [
+            "pork",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "김치",
+          "name_en": "Kimchi",
+          "diet_flags": [
+            "seafood"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "라면사리",
+          "name_en": "Instant noodles",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "치즈",
+          "name_en": "Cheese",
+          "diet_flags": [
+            "dairy"
+          ],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "PORK",
+        "WHEAT",
+        "SOY",
+        "MILK"
+      ],
+      "translations": {
+        "en": {
+          "name": "Army Base Stew (Sausage & Ham Stew)",
+          "description": "Spicy fusion stew loaded with ham, sausages, kimchi, cheese, and ramen noodles."
+        },
+        "zh": {
+          "name": "部队锅",
+          "description": "放入火腿、香肠、泡菜、芝士和拉面一起煮的香辣火锅。"
+        },
+        "vi": {
+          "name": "Lẩu Quân Đội (Budae-jjigae)",
+          "description": "Lẩu cay thập cẩm gồm xúc xích, thịt nguội (thịt lợn), kim chi, phô mai và mì gói."
+        },
+        "ja": {
+          "name": "プデチゲ",
+          "description": "ハムやソーセージを主材料に、キムチや豚肉、豆腐などを加えて煮た辛口の鍋。即席麺を入れることもある。"
+        },
+        "ko": {
+          "name": "부대찌개",
+          "description": "햄, 소시지, 베이컨, 김치, 두부, 라면사리를 얼큰한 국물에 함께 끓여 먹는 퓨전 전골 찌개입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "순대국",
+      "romanization": "Sundae-guk",
+      "category": "찌개/국",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "순대",
+          "name_en": "Korean blood sausage (pork intestine & glass noodles)",
+          "diet_flags": [
+            "pork",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "돼지 사골육수",
+          "name_en": "Pork bone broth",
+          "diet_flags": [
+            "pork",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "돼지 부속고기",
+          "name_en": "Pork offal & slices",
+          "diet_flags": [
+            "pork",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "새우젓(양념)",
+          "name_en": "Salted shrimp",
+          "diet_flags": [
+            "seafood"
+          ],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "PORK",
+        "SHRIMP"
+      ],
+      "translations": {
+        "en": {
+          "name": "Korean Blood Sausage Soup",
+          "description": "Rich milky pork-bone soup with Korean glass-noodle blood sausage and sliced pork. Mild until you add chili paste."
+        },
+        "zh": {
+          "name": "米肠汤饭",
+          "description": "在浓郁猪骨汤中加入韩国粉条猪血米肠和猪肉片的汤饭，原味不辣。"
+        },
+        "vi": {
+          "name": "Canh Dồi Lợn Hàn Quốc (Sundae-guk)",
+          "description": "Canh xương lợn đậm đà ăn kèm dồi miến huyết lợn và thịt lợn luộc, vị gốc không cay."
+        },
+        "ja": {
+          "name": "スンデクッ(豚の腸詰めスープ)",
+          "description": "豚の血や春雨などを腸に詰めたスンデを、豚骨のスープで煮込んだ汁物。"
+        },
+        "ko": {
+          "name": "순대국",
+          "description": "진하게 우린 돼지 사골 육수에 순대와 돼지 머리고기·내장을 넣어 뜨겁게 먹는 국밥입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "곱창전골",
+      "romanization": "Gopchang-jeongol",
+      "category": "찌개/국",
+      "spice_level": 2,
+      "ingredients": [
+        {
+          "name_ko": "소/돼지 곱창",
+          "name_en": "Beef or Pork small intestines",
+          "diet_flags": [
+            "beef",
+            "pork",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "배추/버섯",
+          "name_en": "Cabbage & Mushrooms",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "당면",
+          "name_en": "Glass noodles",
+          "diet_flags": [],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "BEEF",
+        "PORK",
+        "SOY"
+      ],
+      "translations": {
+        "en": {
+          "name": "Spicy Intestine Hot Pot",
+          "description": "Rich spicy hot pot simmered with chewy beef or pork intestines, vegetables, and glass noodles. Great for sharing."
+        },
+        "zh": {
+          "name": "肥肠火锅",
+          "description": "用牛肠或猪肠、蔬菜、粉条煮成的浓郁微辣火锅，适合多人分享。"
+        },
+        "vi": {
+          "name": "Lẩu Lòng Cay (Gopchang-jeongol)",
+          "description": "Lẩu cay đậm đà nấu từ lòng bò hoặc lòng lợn, rau củ và miến dong."
+        },
+        "ja": {
+          "name": "コプチャンの寄せ鍋",
+          "description": "牛や豚の内臓を下ごしらえして薬味で味付けし、にんじんや玉ねぎ、春菊などの野菜と一緒に鍋に入れ、スープを加えて煮た鍋。"
+        },
+        "ko": {
+          "name": "곱창전골",
+          "description": "소·돼지 곱창과 각종 채소, 당면, 버섯을 얼큰한 양념 육수에 보글보글 끓여 먹는 전골입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "비빔밥",
+      "romanization": "Bibimbap",
+      "category": "밥류",
+      "spice_level": 1,
+      "ingredients": [
+        {
+          "name_ko": "쌀밥",
+          "name_en": "Steamed rice",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "각종 나물",
+          "name_en": "Seasoned vegetables",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "달걀",
+          "name_en": "Fried egg",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "다진 소고기(선택)",
+          "name_en": "Minced beef (often included)",
+          "diet_flags": [
+            "beef",
+            "meat"
+          ],
+          "is_main": 0
+        },
+        {
+          "name_ko": "고추장",
+          "name_en": "Gochujang chili paste",
+          "diet_flags": [],
+          "is_main": 1
+        }
+      ],
+      "allergens": [
+        "EGG",
+        "BEEF",
+        "SOY",
+        "WHEAT",
+        "SESAME"
+      ],
+      "translations": {
+        "en": {
+          "name": "Mixed Rice with Vegetables",
+          "description": "Bowl of rice topped with seasoned vegetables, egg, optional beef, and chili paste. Mix well before eating."
+        },
+        "zh": {
+          "name": "韩式拌饭",
+          "description": "米饭上铺满各式凉拌蔬菜、煎蛋和少许牛肉，拌入辣椒酱食用。"
+        },
+        "vi": {
+          "name": "Cơm Trộn Hàn Quốc (Bibimbap)",
+          "description": "Cơm trộn với các loại rau củ, trứng ốp la, thịt bò băm và tương ớt gochujang."
+        },
+        "ja": {
+          "name": "ビビンバ",
+          "description": "ご飯に炒めた肉や数種類のナムルをのせ、コミョンを飾りつけたものにコチュジャンを混ぜて食べる。ごま油を加えるといっそう風味が増す。"
+        },
+        "ko": {
+          "name": "비빔밥",
+          "description": "따뜻한 쌀밥 위에 각종 나물, 볶은 소고기, 달걀프라이를 올리고 고추장과 참기름에 비벼 먹는 요리입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "야채비빔밥",
+      "romanization": "Yachae-bibimbap",
+      "category": "밥류",
+      "spice_level": 1,
+      "ingredients": [
+        {
+          "name_ko": "쌀밥",
+          "name_en": "Steamed rice",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "신선한 야채/나물",
+          "name_en": "Fresh & seasoned vegetables",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "고추장",
+          "name_en": "Gochujang chili paste",
+          "diet_flags": [],
+          "is_main": 1
+        }
+      ],
+      "allergens": [
+        "SOY",
+        "WHEAT",
+        "SESAME"
+      ],
+      "translations": {
+        "en": {
+          "name": "Vegetable Bibimbap",
+          "description": "Meat-free mixed rice bowl with fresh greens, seasoned vegetables, sesame oil, and chili paste."
+        },
+        "zh": {
+          "name": "蔬菜拌饭 (素食)",
+          "description": "不含肉类的蔬菜拌饭，配芝麻油和韩式辣酱。"
+        },
+        "vi": {
+          "name": "Cơm Trộn Rau Củ (Chay)",
+          "description": "Cơm trộn không thịt với các loại rau củ tươi, dầu mè và tương ớt."
+        },
+        "ja": {
+          "name": "野菜ビビンバ",
+          "description": "ご飯に数種類の野菜のナムルをのせ、コチュジャンを混ぜて食べる料理。"
+        },
+        "ko": {
+          "name": "야채비빔밥",
+          "description": "고기 없이 신선한 제철 채소와 나물, 밥을 고추장·참기름에 비벼 먹는 담백한 채식 비빔밥입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "돌솥비빔밥",
+      "romanization": "Dolsot-bibimbap",
+      "category": "밥류",
+      "spice_level": 1,
+      "ingredients": [
+        {
+          "name_ko": "쌀밥",
+          "name_en": "Rice",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "나물",
+          "name_en": "Seasoned vegetables",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "소고기",
+          "name_en": "Beef",
+          "diet_flags": [
+            "beef",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "달걀",
+          "name_en": "Egg",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 1
+        }
+      ],
+      "allergens": [
+        "EGG",
+        "BEEF",
+        "SOY",
+        "SESAME"
+      ],
+      "translations": {
+        "en": {
+          "name": "Hot Stone Pot Bibimbap",
+          "description": "Bibimbap served in a sizzling stone pot that creates crispy toasted rice at the bottom. Very hot bowl!"
+        },
+        "zh": {
+          "name": "石锅拌饭",
+          "description": "装在滚烫石锅中的拌饭，底部会有香脆锅巴，注意防烫。"
+        },
+        "vi": {
+          "name": "Cơm Trộn Thố Đá Nóng",
+          "description": "Cơm trộn phục vụ trong thố đá rất nóng tạo lớp cơm cháy giòn ở đáy."
+        },
+        "ja": {
+          "name": "石焼きビビンバ",
+          "description": "熱い石釜にご飯、ナムル、炒めた肉をのせ、コチュジャンをからめて食べる。石釜の熱で最後までアツアツのご飯が食べられるのが特徴。"
+        },
+        "ko": {
+          "name": "돌솥비빔밥",
+          "description": "뜨겁게 달군 돌솥에 밥과 나물, 고기, 달걀을 담아 바닥의 바삭한 누룽지까지 함께 즐기는 비빔밥입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "불고기",
+      "romanization": "Bulgogi",
+      "category": "고기/구이",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "소고기",
+          "name_en": "Thinly sliced beef",
+          "diet_flags": [
+            "beef",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "간장 양념",
+          "name_en": "Sweet soy marinade",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "양파/당근",
+          "name_en": "Onion & Carrot",
+          "diet_flags": [],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "BEEF",
+        "SOY",
+        "WHEAT",
+        "SESAME"
+      ],
+      "translations": {
+        "en": {
+          "name": "Marinated Sweet Beef (Bulgogi)",
+          "description": "Thinly sliced beef marinated in a sweet and savory soy-garlic sauce, stir-fried with onions. Not spicy."
+        },
+        "zh": {
+          "name": "韩式烤牛肉",
+          "description": "用甜咸酱油和蒜泥腌制的薄切牛肉炒洋葱，完全不辣。"
+        },
+        "vi": {
+          "name": "Thịt Bò Xào Sốt Ngọt (Bulgogi)",
+          "description": "Thịt bò thái mỏng ướp sốt nước tương ngọt dịu xào hành tây, không cay."
+        },
+        "ja": {
+          "name": "プルゴギ",
+          "description": "醤油や蜂蜜、ネギのみじん切り、ニンニク、ごま塩、胡椒などで作ったヤンニョムジャンたれに牛肉を漬け、プルゴギのプレートにのせて焼いて食べる。汁にご飯を混ぜて食べてもおいしい。"
+        },
+        "ko": {
+          "name": "불고기",
+          "description": "얇게 썬 소고기를 달콤짭짤한 간장·배·마늘 양념에 재워 채소와 함께 구워낸 대표 한식입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "제육볶음",
+      "romanization": "Jeyuk-bokkeum",
+      "category": "고기/구이",
+      "spice_level": 2,
+      "ingredients": [
+        {
+          "name_ko": "돼지고기",
+          "name_en": "Sliced pork",
+          "diet_flags": [
+            "pork",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "고추장 양념",
+          "name_en": "Spicy chili sauce",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "양파/양배추",
+          "name_en": "Onion & Cabbage",
+          "diet_flags": [],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "PORK",
+        "SOY",
+        "WHEAT"
+      ],
+      "translations": {
+        "en": {
+          "name": "Spicy Stir-fried Pork",
+          "description": "Thin pork slices stir-fried in sweet and spicy red chili paste with onions. Very popular with rice."
+        },
+        "zh": {
+          "name": "辣炒猪肉",
+          "description": "用韩式辣酱大火翻炒的猪肉片配洋葱，非常下饭。"
+        },
+        "vi": {
+          "name": "Thịt Lợn Xào Cay (Jeyuk-bokkeum)",
+          "description": "Thịt lợn thái mỏng xào sốt tương ớt cay ngọt cùng hành tây, rất đưa cơm."
+        },
+        "ja": {
+          "name": "豚肉炒め",
+          "description": "細切りにした豚肉を、しょうが汁を加えたコチュジャンベースの薬味に漬け込み、炒めた料理。好みで玉ねぎやにんじん、ごまの葉、キャベツなどを加える。"
+        },
+        "ko": {
+          "name": "제육볶음",
+          "description": "돼지고기를 매콤달콤한 고추장 양념에 재워 양파·대파와 함께 센 불에 볶아낸 요리입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "삼겹살",
+      "romanization": "Samgyeopsal",
+      "category": "고기/구이",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "돼지 삼겹살",
+          "name_en": "Pork belly",
+          "diet_flags": [
+            "pork",
+            "meat"
+          ],
+          "is_main": 1
+        }
+      ],
+      "allergens": [
+        "PORK"
+      ],
+      "translations": {
+        "en": {
+          "name": "Grilled Pork Belly",
+          "description": "Unseasoned thick strips of pork belly grilled at the table and eaten wrapped in lettuce with garlic and ssamjang."
+        },
+        "zh": {
+          "name": "烤五花肉",
+          "description": "现烤厚切猪五花肉，通常配生菜、蒜片和包饭酱一起包着吃。"
+        },
+        "vi": {
+          "name": "Thịt Ba Chỉ Lợn Nướng",
+          "description": "Thịt ba chỉ lợn nướng tại bàn, ăn cuốn rau xà lách với tỏi và tương chấm."
+        },
+        "ja": {
+          "name": "サムギョプサル",
+          "description": "豚の腹部の肉は赤身と脂身が交互に3層になっているため、柔らかく味も良い。そのまま焼いて、塩や合わせ味噌をつけて食べたり、野菜で包んで食べる。"
+        },
+        "ko": {
+          "name": "삼겹살",
+          "description": "두툼한 돼지고기 삼겹 부위를 불판에 구워 상추·마늘·쌈장과 함께 싸 먹는 한국 대표 구이입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "삼계탕",
+      "romanization": "Samgyetang",
+      "category": "찌개/국",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "영계(닭)",
+          "name_en": "Whole young chicken",
+          "diet_flags": [
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "찹쌀",
+          "name_en": "Glutinous rice",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "인삼/대추/마늘",
+          "name_en": "Ginseng, jujube & garlic",
+          "diet_flags": [],
+          "is_main": 1
+        }
+      ],
+      "allergens": [
+        "CHICKEN"
+      ],
+      "translations": {
+        "en": {
+          "name": "Ginseng Chicken Soup",
+          "description": "Whole young chicken stuffed with sticky rice, ginseng, garlic, and jujube, simmered in a mild clear broth."
+        },
+        "zh": {
+          "name": "参鸡汤",
+          "description": "整只童子鸡腹中塞入糯米、人参、红枣和大蒜炖煮的清淡补汤。"
+        },
+        "vi": {
+          "name": "Gà Tần Sâm (Samgyetang)",
+          "description": "Gà non nguyên con nhồi gạo nếp, nhân sâm, táo tàu và tỏi hầm nước dùng thanh ngọt."
+        },
+        "ja": {
+          "name": "サムゲタン",
+          "description": "若鶏に高麗人参や、なつめ、栗、もち米、にんにくなどを詰めてじっくり煮込んだスープ。鶏肉と高麗人参が抜群の調和を見せる、伝統的な夏のスタミナ料理。"
+        },
+        "ko": {
+          "name": "삼계탕",
+          "description": "어린 닭 속에 찹쌀, 인삼, 대추, 마늘을 채워 넣고 푹 고아낸 담백한 보양 닭고기 국물 요리입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "갈비탕",
+      "romanization": "Galbitang",
+      "category": "찌개/국",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "소갈비",
+          "name_en": "Beef short ribs",
+          "diet_flags": [
+            "beef",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "무",
+          "name_en": "Radish",
+          "diet_flags": [],
+          "is_main": 0
+        },
+        {
+          "name_ko": "당면",
+          "name_en": "Glass noodles",
+          "diet_flags": [],
+          "is_main": 0
+        },
+        {
+          "name_ko": "달걀지단(고명)",
+          "name_en": "Egg garnish",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "BEEF",
+        "EGG"
+      ],
+      "translations": {
+        "en": {
+          "name": "Beef Short Rib Soup",
+          "description": "Clear, hearty soup simmered with tender beef short ribs, radish, and glass noodles. Mild and savory."
+        },
+        "zh": {
+          "name": "牛排骨汤",
+          "description": "用牛排骨、白萝卜和粉条慢炖而成的清汤，鲜美不辣。"
+        },
+        "vi": {
+          "name": "Canh Sườn Bò (Galbitang)",
+          "description": "Canh nước dùng trong hầm từ sườn bò mềm, củ cải và miến dong, không cay."
+        },
+        "ja": {
+          "name": "カルビタン",
+          "description": "ぶつ切りにした牛カルビを大根と一緒にじっくり煮込んだスープ。スープの豊かな風味と骨ごとかぶりつくカルビの味は絶品。"
+        },
+        "ko": {
+          "name": "갈비탕",
+          "description": "소갈비와 무를 맑고 깊게 오래 고아내어 당면·대파를 곁들여 먹는 담백한 탕 요리입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "설렁탕",
+      "romanization": "Seolleongtang",
+      "category": "찌개/국",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "소 사골육수",
+          "name_en": "Beef bone broth",
+          "diet_flags": [
+            "beef",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "소고기 양지",
+          "name_en": "Sliced beef brisket",
+          "diet_flags": [
+            "beef",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "소면",
+          "name_en": "Thin wheat noodles",
+          "diet_flags": [],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "BEEF",
+        "WHEAT"
+      ],
+      "translations": {
+        "en": {
+          "name": "Ox Bone Soup",
+          "description": "Milky white beef bone soup simmered for hours with thin beef slices and noodles. Season with table salt yourself."
+        },
+        "zh": {
+          "name": "雪浓汤 (牛骨汤)",
+          "description": "长时间熬制的乳白色牛骨汤，配牛肉片和面条，需自行加盐调味。"
+        },
+        "vi": {
+          "name": "Canh Xương Bò Trắng (Seolleongtang)",
+          "description": "Canh xương bò ninh nhiều giờ có màu trắng sữa, tự nêm thêm muối và hành lá khi ăn."
+        },
+        "ja": {
+          "name": "ソルロンタン",
+          "description": "牛の骨や内臓などを長時間煮込んだスープ。濃厚な白いスープが特徴的。"
+        },
+        "ko": {
+          "name": "설렁탕",
+          "description": "소뼈와 양지머리를 오랜 시간 뽀얗게 우려낸 국물에 밥과 소면을 말아 먹는 담백한 국밥입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "육개장",
+      "romanization": "Yukgaejang",
+      "category": "찌개/국",
+      "spice_level": 2,
+      "ingredients": [
+        {
+          "name_ko": "소고기",
+          "name_en": "Shredded beef",
+          "diet_flags": [
+            "beef",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "대파/고사리/숙주",
+          "name_en": "Scallions, bracken & bean sprouts",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "당면",
+          "name_en": "Glass noodles",
+          "diet_flags": [],
+          "is_main": 0
+        },
+        {
+          "name_ko": "풀어 넣은 달걀",
+          "name_en": "Beaten egg",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "BEEF",
+        "SOY",
+        "EGG"
+      ],
+      "translations": {
+        "en": {
+          "name": "Spicy Shredded Beef Soup",
+          "description": "Rich spicy red soup filled with shredded beef, scallions, bracken fern, and bean sprouts."
+        },
+        "zh": {
+          "name": "辣牛肉汤",
+          "description": "加入手撕牛肉丝、大葱、蕨菜和豆芽煮成的香辣红汤。"
+        },
+        "vi": {
+          "name": "Canh Bò Xé Cay (Yukgaejang)",
+          "description": "Canh cay nóng nấu với thịt bò xé sợi, hành boa-rô, rau dương xỉ và giá đỗ."
+        },
+        "ja": {
+          "name": "ユッケジャン",
+          "description": "牛の胸肉や大根などをじっくりゆで、長ねぎや里いもの茎、ワラビなどの野菜を入れ、粉唐辛子を利かせた辛口のスープ。"
+        },
+        "ko": {
+          "name": "육개장",
+          "description": "결대로 찢은 소고기와 고사리, 숙주, 대파를 고춧기름에 볶아 얼큰하고 진하게 끓인 국입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "물냉면",
+      "romanization": "Mul-laengmyeon",
+      "category": "면류",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "메밀면",
+          "name_en": "Chewy buckwheat noodles",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "차가운 육수",
+          "name_en": "Icy beef/radish broth",
+          "diet_flags": [
+            "beef",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "삶은 달걀",
+          "name_en": "Boiled egg",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "BUCKWHEAT",
+        "WHEAT",
+        "BEEF",
+        "EGG"
+      ],
+      "translations": {
+        "en": {
+          "name": "Cold Buckwheat Noodles in Broth",
+          "description": "Chewy buckwheat noodles served in icy tangy beef-radish broth with cucumber, pear, and boiled egg."
+        },
+        "zh": {
+          "name": "水冷面",
+          "description": "劲道的荞麦面浸在酸甜冰爽的冷汤中，配黄瓜丝、梨片和半颗水煮蛋。"
+        },
+        "vi": {
+          "name": "Mì Lạnh Nước (Mul-laengmyeon)",
+          "description": "Mì kiều mạch dai ăn trong nước dùng đá lạnh thanh mát kèm dưa leo và trứng luộc."
+        },
+        "ja": {
+          "name": "水冷麺",
+          "description": "ゆでたそばに、トンチミと牛肉だしを混ぜたスープをかけた冷麺。大根や梨などをのせ、好みで辛子や酢を加える。"
+        },
+        "ko": {
+          "name": "물냉면",
+          "description": "쫄깃한 메밀면에 살얼음이 동동 뜬 시원한 소고기·동치미 육수를 부어 먹는 차가운 면 요리입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "비빔냉면",
+      "romanization": "Bibim-naengmyeon",
+      "category": "면류",
+      "spice_level": 2,
+      "ingredients": [
+        {
+          "name_ko": "메밀면",
+          "name_en": "Buckwheat noodles",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "매콤달콤 양념장",
+          "name_en": "Spicy-sweet chili sauce",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "삶은 달걀",
+          "name_en": "Boiled egg",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 0
+        },
+        {
+          "name_ko": "냉면 육수(곁들임)",
+          "name_en": "Cold noodle broth (served alongside)",
+          "diet_flags": [
+            "beef",
+            "meat"
+          ],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "BUCKWHEAT",
+        "WHEAT",
+        "EGG",
+        "SOY",
+        "BEEF"
+      ],
+      "translations": {
+        "en": {
+          "name": "Spicy Mixed Cold Noodles",
+          "description": "Cold chewy buckwheat noodles mixed in a sweet, tangy, spicy red chili sauce without broth."
+        },
+        "zh": {
+          "name": "拌冷面",
+          "description": "不带汤的冷荞麦面，拌入甜辣爽口的特制红辣酱食用。"
+        },
+        "vi": {
+          "name": "Mì Lạnh Trộn Cay",
+          "description": "Mì kiều mạch lạnh trộn sốt ớt chua ngọt cay đậm đà, không có nước dùng."
+        },
+        "ja": {
+          "name": "混ぜ冷麺",
+          "description": "ゆでたそばを冷水ですすいで水気を切り、ゆでた牛肉やエイの刺身の和え物、大根、きゅうりなどをのせ、スープの代わりにコチュジャンベースの薬味を入れて混ぜて食べる冷麺。"
+        },
+        "ko": {
+          "name": "비빔냉면",
+          "description": "쫄깃한 메밀면을 매콤달콤한 고추장 양념장에 비벼 오이·삶은 달걀과 함께 먹는 냉면입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "떡볶이",
+      "romanization": "Tteokbokki",
+      "category": "분식",
+      "spice_level": 2,
+      "ingredients": [
+        {
+          "name_ko": "떡(쌀/밀)",
+          "name_en": "Chewy rice/wheat cakes",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "어묵",
+          "name_en": "Fish cake",
+          "diet_flags": [
+            "seafood"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "고추장 소스",
+          "name_en": "Sweet spicy chili sauce",
+          "diet_flags": [],
+          "is_main": 1
+        }
+      ],
+      "allergens": [
+        "WHEAT",
+        "SOY"
+      ],
+      "translations": {
+        "en": {
+          "name": "Spicy Rice Cakes",
+          "description": "Chewy cylinder-shaped rice cakes and fish cakes simmered in thick sweet-and-spicy red chili sauce."
+        },
+        "zh": {
+          "name": "辣炒年糕",
+          "description": "软糯年糕和鱼饼在甜辣浓稠的辣椒酱中煮制而成的经典小吃。"
+        },
+        "vi": {
+          "name": "Bánh Gạo Cay (Tteokbokki)",
+          "description": "Bánh gạo dẻo và chả cá nấu trong sốt tương ớt cay ngọt đậm đà."
+        },
+        "ja": {
+          "name": "トッポッキ",
+          "description": "棒状の餅を一口大に切ったものかトッポッキ用の細い餅を、野菜や練り物と一緒にコチュジャンベースの薬味で煮た料理。"
+        },
+        "ko": {
+          "name": "떡볶이",
+          "description": "쫄깃한 떡과 어묵, 대파를 달콤매콤한 고추장 양념에 졸여낸 한국 대표 길거리 분식입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "김밥",
+      "romanization": "Gimbap",
+      "category": "분식",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "김/쌀밥",
+          "name_en": "Dried laver (gim) & rice",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "햄",
+          "name_en": "Ham (Pork)",
+          "diet_flags": [
+            "pork",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "달걀/단무지/시금치",
+          "name_en": "Egg, pickled radish & spinach",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 1
+        }
+      ],
+      "allergens": [
+        "PORK",
+        "EGG",
+        "SOY",
+        "SESAME"
+      ],
+      "translations": {
+        "en": {
+          "name": "Gimbap (Korean Laver Rice Roll)",
+          "description": "Bite-sized dried laver rolls filled with sesame rice, pork ham, egg, pickled radish, and vegetables."
+        },
+        "zh": {
+          "name": "紫菜包饭",
+          "description": "紫菜卷入香油米饭、火腿、鸡蛋、腌萝卜和蔬菜切块而成（传统款含猪肉火腿）。"
+        },
+        "vi": {
+          "name": "Cơm Cuộn Rong Biển (Gimbap)",
+          "description": "Cơm cuộn rong biển với giăm bông (thịt lợn), trứng, củ cải muối và rau củ."
+        },
+        "ja": {
+          "name": "キンパプ",
+          "description": "塩とごま油で下味をつけたご飯を、さっとあぶった海苔の上に薄くのばし、ほうれん草、にんじん、たくあんなどをのせて巻いたものを一口大に切って食べる。"
+        },
+        "ko": {
+          "name": "김밥",
+          "description": "참기름·소금으로 간한 밥을 구운 김에 펴고 햄, 달걀, 단무지, 시금치, 당근을 말아 썬 요리입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "야채김밥",
+      "romanization": "Yachae-gimbap",
+      "category": "분식",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "김/쌀밥",
+          "name_en": "Dried laver (gim) & rice",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "당근/오이/단무지/우엉",
+          "name_en": "Carrot, cucumber, radish, burdock",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "달걀(선택)",
+          "name_en": "Egg (sometimes included)",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "EGG",
+        "SOY",
+        "SESAME"
+      ],
+      "translations": {
+        "en": {
+          "name": "Vegetable Gimbap",
+          "description": "Dried laver rice roll packed with crunchy vegetables and pickled radish without ham. Confirm with staff."
+        },
+        "zh": {
+          "name": "蔬菜紫菜包饭",
+          "description": "以爽脆蔬菜和腌萝卜为主的紫菜包饭，通常不含火腿（请与店家确认）。"
+        },
+        "vi": {
+          "name": "Cơm Cuộn Rong Biển Rau Củ",
+          "description": "Cơm cuộn rong biển với nhiều rau củ giòn, thường không có thịt (nên hỏi lại quán)."
+        },
+        "ja": {
+          "name": "野菜キンパプ",
+          "description": "野菜を中心にした具をご飯と一緒に海苔で巻き、一口大に切った料理。"
+        },
+        "ko": {
+          "name": "야채김밥",
+          "description": "햄 없이 당근, 오이, 단무지, 우엉 등 아삭한 채소를 듬뿍 넣어 구운 김으로 말아 썬 김밥입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "라면",
+      "romanization": "Ramyeon",
+      "category": "분식",
+      "spice_level": 2,
+      "ingredients": [
+        {
+          "name_ko": "밀가루 면",
+          "name_en": "Wheat instant noodles",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "매운 스프",
+          "name_en": "Spicy seasoning broth (may contain beef/pork extract)",
+          "diet_flags": [
+            "beef",
+            "pork",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "달걀/파",
+          "name_en": "Egg & Green onion",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "WHEAT",
+        "SOY",
+        "EGG",
+        "BEEF",
+        "PORK"
+      ],
+      "translations": {
+        "en": {
+          "name": "Korean Instant Ramen",
+          "description": "Hot spicy Korean instant noodle soup, often topped with egg and green onions."
+        },
+        "zh": {
+          "name": "韩式拉面 (辛拉面)",
+          "description": "经典韩式香辣方便面，通常会加鸡蛋和葱花一起煮。"
+        },
+        "vi": {
+          "name": "Mì Cay Hàn Quốc (Ramyeon)",
+          "description": "Mì gói Hàn Quốc nấu nước dùng cay nóng, thường thêm trứng và hành lá."
+        },
+        "ja": {
+          "name": "韓国式ラーメン(インスタント麺)",
+          "description": "唐辛子の効いた辛口のスープで煮る韓国のインスタント麺。卵やねぎを加えることが多い。"
+        },
+        "ko": {
+          "name": "라면",
+          "description": "꼬들꼬들한 밀가루 면을 얼큰한 분말 스프, 대파, 달걀 등과 함께 끓여 먹는 한국식 면 요리입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "돈까스",
+      "romanization": "Donkkaseu",
+      "category": "튀김/양식",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "돼지고기 등심",
+          "name_en": "Pork loin",
+          "diet_flags": [
+            "pork",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "빵가루/밀가루",
+          "name_en": "Breadcrumbs & Wheat flour",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "달걀",
+          "name_en": "Egg batter",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 0
+        },
+        {
+          "name_ko": "우유/버터(튀김옷·소스)",
+          "name_en": "Milk/butter (batter, sauce)",
+          "diet_flags": [
+            "dairy"
+          ],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "PORK",
+        "WHEAT",
+        "EGG",
+        "SOY",
+        "MILK"
+      ],
+      "translations": {
+        "en": {
+          "name": "Deep-fried Pork Cutlet",
+          "description": "Crispy breaded deep-fried pork cutlet served with sweet-tangy brown sauce, shredded cabbage, and rice."
+        },
+        "zh": {
+          "name": "炸猪排",
+          "description": "裹上面包糠炸至金黄酥脆的猪排，配酸甜酱汁、卷心菜丝和米饭。"
+        },
+        "vi": {
+          "name": "Thịt Lợn Chiên Xù (Donkkaseu)",
+          "description": "Thịt lợn tẩm bột chiên giòn ăn kèm sốt nâu ngọt nhẹ, bắp cải bào và cơm."
+        },
+        "ja": {
+          "name": "トンカツ(韓国式)",
+          "description": "豚肉にパン粉をつけて揚げ、ソースをかけて食べる料理。ご飯やキャベツのサラダが付くことが多い。"
+        },
+        "ko": {
+          "name": "돈까스",
+          "description": "돼지고기 등심에 밀가루·달걀·빵가루를 입혀 바삭하게 튀겨내어 소스를 곁들여 먹는 요리입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "치킨",
+      "romanization": "Chikin (Fried Chicken)",
+      "category": "튀김/안주",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "닭고기",
+          "name_en": "Chicken",
+          "diet_flags": [
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "튀김가루",
+          "name_en": "Wheat batter",
+          "diet_flags": [],
+          "is_main": 1
+        }
+      ],
+      "allergens": [
+        "CHICKEN",
+        "WHEAT",
+        "SOY"
+      ],
+      "translations": {
+        "en": {
+          "name": "Korean Fried Chicken",
+          "description": "Extra-crispy double-fried Korean chicken served with pickled radish cubes."
+        },
+        "zh": {
+          "name": "韩式原味炸鸡",
+          "description": "外皮极其酥脆的韩式复炸原味鸡肉，配酸甜腌萝卜块。"
+        },
+        "vi": {
+          "name": "Gà Rán Giòn Hàn Quốc",
+          "description": "Gà rán hai lần lớp vỏ siêu giòn, thường ăn kèm củ cải muối chua ngọt."
+        },
+        "ja": {
+          "name": "韓国式フライドチキン",
+          "description": "鶏肉に衣をつけて油で揚げた料理。軽食やお酒のつまみとして人気がある。"
+        },
+        "ko": {
+          "name": "치킨",
+          "description": "닭고기에 튀김옷을 입혀 겉은 바삭하고 속은 촉촉하게 튀겨낸 한국식 프라이드 치킨입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "양념치킨",
+      "romanization": "Yangnyeom-chikin",
+      "category": "튀김/안주",
+      "spice_level": 1,
+      "ingredients": [
+        {
+          "name_ko": "닭고기",
+          "name_en": "Chicken",
+          "diet_flags": [
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "매콤달콤 소스",
+          "name_en": "Sweet-spicy garlic chili glaze",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "땅콩 토핑(선택)",
+          "name_en": "Crushed peanuts (sometimes topped)",
+          "diet_flags": [],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "CHICKEN",
+        "WHEAT",
+        "SOY",
+        "PEANUT"
+      ],
+      "translations": {
+        "en": {
+          "name": "Sweet & Spicy Glazed Chicken",
+          "description": "Crispy fried chicken coated in sticky sweet-and-mildly-spicy garlic chili sauce. Sometimes topped with peanuts."
+        },
+        "zh": {
+          "name": "甜辣酱炸鸡",
+          "description": "裹满浓郁甜辣蒜香红酱的韩式炸鸡，有时会撒碎花生。"
+        },
+        "vi": {
+          "name": "Gà Rán Sốt Cay Ngọt",
+          "description": "Gà rán giòn phủ sốt tương ớt tỏi cay ngọt, đôi khi có rắc đậu phộng."
+        },
+        "ja": {
+          "name": "ヤンニョムチキン",
+          "description": "適当な大きさに切った鶏肉に下味を付け、油で揚げてから醤油やコチュジャンなどで作ったヤンニョム（たれ）をからめた料理。柔らかくピリ辛の味が、おやつやお酒のつまみとしてよく好まれる。"
+        },
+        "ko": {
+          "name": "양념치킨",
+          "description": "바삭하게 튀긴 닭고기에 마늘·고추장·물엿으로 만든 달콤매콤한 빨간 소스를 버무린 치킨입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "해물파전",
+      "romanization": "Haemul-pajeon",
+      "category": "전/안주",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "대파/쪽파",
+          "name_en": "Green onions",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "오징어/새우/조개",
+          "name_en": "Squid, shrimp & clams",
+          "diet_flags": [
+            "seafood"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "밀가루/달걀",
+          "name_en": "Wheat batter & Egg",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 1
+        }
+      ],
+      "allergens": [
+        "WHEAT",
+        "EGG",
+        "SQUID",
+        "SHRIMP",
+        "SHELLFISH",
+        "SOY"
+      ],
+      "translations": {
+        "en": {
+          "name": "Seafood Green Onion Pancake",
+          "description": "Crispy savory pancake loaded with green onions, squid, shrimp, and shellfish. Dip in soy-vinegar sauce."
+        },
+        "zh": {
+          "name": "海鲜葱饼",
+          "description": "放满大葱、鱿鱼、虾仁和贝类煎成的香脆咸饼，蘸酱油醋食用。"
+        },
+        "vi": {
+          "name": "Bánh Xèo Hành Lá Hải Sản",
+          "description": "Bánh áp chảo giòn với hành lá, mực, tôm và ngao, chấm xì dầu giấm."
+        },
+        "ja": {
+          "name": "海鮮とねぎのチヂミ",
+          "description": "小麦粉の生地に、長めに切ったねぎやイカ、えび、貝、牡蠣などを混ぜて油で焼いた料理。酢醤油につけて食べる。"
+        },
+        "ko": {
+          "name": "해물파전",
+          "description": "오징어·새우·조개 등 해산물과 쪽파를 밀가루·달걀 반죽에 듬뿍 넣어 바삭하게 부친 전입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "칼국수",
+      "romanization": "Kalguksu",
+      "category": "면류",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "칼국수 면",
+          "name_en": "Knife-cut wheat noodles",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "바지락/멸치 육수",
+          "name_en": "Clam or anchovy broth",
+          "diet_flags": [
+            "seafood"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "애호박/감자",
+          "name_en": "Zucchini & Potato",
+          "diet_flags": [],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "WHEAT",
+        "SHELLFISH"
+      ],
+      "translations": {
+        "en": {
+          "name": "Knife-Cut Noodle Soup",
+          "description": "Warm, comforting hand-cut wheat noodles in light clam or anchovy broth with zucchini. Not spicy."
+        },
+        "zh": {
+          "name": "韩式刀切面",
+          "description": "手工宽面条配蛤蜊或鳀鱼清汤及西葫芦，温热清淡不辣。"
+        },
+        "vi": {
+          "name": "Mì Cắt Tay Nước Dùng (Kalguksu)",
+          "description": "Mì bột mì cắt tay nấu nước dùng nghêu hoặc cá cơm thanh ngọt, không cay."
+        },
+        "ja": {
+          "name": "カルグクス",
+          "description": "小麦粉をこねて薄くのばし細切りにした麺を、煮干しでじっくりだしを取ったスープに入れ、エホバク、じゃがいもなどを加えて煮た料理。"
+        },
+        "ko": {
+          "name": "칼국수",
+          "description": "손으로 썰어낸 쫄깃한 밀가루 면을 바지락·멸치 육수에 애호박과 함께 끓여낸 따뜻한 국수입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "짜장면",
+      "romanization": "Jjajangmyeon",
+      "category": "중식",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "중화면(밀)",
+          "name_en": "Wheat noodles",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "춘장 소스",
+          "name_en": "Black bean sauce",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "돼지고기",
+          "name_en": "Diced pork",
+          "diet_flags": [
+            "pork",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "양파/양배추",
+          "name_en": "Onion & Cabbage",
+          "diet_flags": [],
+          "is_main": 1
+        }
+      ],
+      "allergens": [
+        "WHEAT",
+        "SOY",
+        "PORK"
+      ],
+      "translations": {
+        "en": {
+          "name": "Black Bean Sauce Noodles",
+          "description": "Thick wheat noodles topped with rich, savory-sweet roasted black bean sauce with diced pork and onions. Not spicy."
+        },
+        "zh": {
+          "name": "韩式炸酱面",
+          "description": "浇上甜咸浓郁黑豆春酱、猪肉丁和洋葱的劲道面条，不辣。"
+        },
+        "vi": {
+          "name": "Mì Tương Đen (Jjajangmyeon)",
+          "description": "Mì sợi trộn sốt tương đậu đen ngọt đậm với thịt lợn băm và hành tây, không cay."
+        },
+        "ja": {
+          "name": "ジャジャン麺(韓国式の黒い味噌あえ麺)",
+          "description": "豚肉や玉ねぎを黒い味噌(チュンジャン)で炒めたあんを、ゆでた麺にかけて食べる韓国式の中華麺。"
+        },
+        "ko": {
+          "name": "짜장면",
+          "description": "쫄깃한 중화 면 위에 춘장, 돼지고기, 양파, 양배추를 볶아 만든 진한 검은 소스를 얹어 비벼 먹습니다."
+        }
+      }
+    },
+    {
+      "name_ko": "짬뽕",
+      "romanization": "Jjamppong",
+      "category": "중식",
+      "spice_level": 3,
+      "ingredients": [
+        {
+          "name_ko": "중화면(밀)",
+          "name_en": "Wheat noodles",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "오징어/홍합/새우",
+          "name_en": "Squid, mussels & shrimp",
+          "diet_flags": [
+            "seafood"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "돼지고기(일부)",
+          "name_en": "Pork (often added to broth)",
+          "diet_flags": [
+            "pork",
+            "meat"
+          ],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "WHEAT",
+        "SQUID",
+        "SHELLFISH",
+        "SHRIMP",
+        "PORK"
+      ],
+      "translations": {
+        "en": {
+          "name": "Spicy Seafood Noodle Soup",
+          "description": "Fiery red stir-fried seafood and vegetable noodle soup with smoky flavor. Very spicy!"
+        },
+        "zh": {
+          "name": "海鲜辣汤面 (炒码面)",
+          "description": "大火爆炒鱿鱼、青口贝、蔬菜煮成的重辣红汤面，辣度较高。"
+        },
+        "vi": {
+          "name": "Mì Hải Sản Cay Nồng (Jjamppong)",
+          "description": "Mì nước dùng đỏ rất cay nấu cùng mực, vẹm, tôm và rau xào lửa lớn."
+        },
+        "ja": {
+          "name": "チャンポン(韓国式の辛い海鮮麺)",
+          "description": "魚介類と野菜を唐辛子の効いた辛口のスープで煮込んだ、韓国式の中華麺料理。"
+        },
+        "ko": {
+          "name": "짬뽕",
+          "description": "오징어·홍합·새우 등 해산물과 돼지고기, 채소를 불향 나게 볶아 얼큰한 국물에 면을 말아낸 요리입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "계란말이",
+      "romanization": "Gyeran-mari",
+      "category": "반찬/안주",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "달걀",
+          "name_en": "Eggs",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "당근/대파",
+          "name_en": "Finely chopped carrot & scallion",
+          "diet_flags": [],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "EGG"
+      ],
+      "translations": {
+        "en": {
+          "name": "Korean Rolled Omelette",
+          "description": "Soft, savory rolled egg omelette with finely chopped carrots and green onions, sliced into bite-sized pieces."
+        },
+        "zh": {
+          "name": "韩式鸡蛋卷",
+          "description": "加入胡萝卜碎和葱花煎制卷成的松软鸡蛋卷，清淡不辣。"
+        },
+        "vi": {
+          "name": "Trứng Cuộn Hàn Quốc",
+          "description": "Trứng tráng cuộn mềm mịn với cà rốt và hành lá băm nhỏ, vị nhẹ không cay."
+        },
+        "ja": {
+          "name": "卵焼き",
+          "description": "溶き卵に刻んだねぎやにんじん、玉ねぎなどの野菜を加え、塩で味付けしたものを、油をひいたフライパンに広げて焼きながら巻いた料理。"
+        },
+        "ko": {
+          "name": "계란말이",
+          "description": "잘 풀어 간을 맞춘 달걀에 당근·대파 등을 넣고 팬에서 여러 겹 돌돌 말아 부쳐낸 반찬입니다."
+        }
+      }
+    },
+    {
+      "name_ko": "쌀떡볶이",
+      "romanization": "Ssal-tteokbokki",
+      "category": "분식",
+      "spice_level": 2,
+      "ingredients": [
+        {
+          "name_ko": "쌀떡",
+          "name_en": "Chewy 100% rice cake",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "어묵",
+          "name_en": "Fish cake",
+          "diet_flags": [
+            "seafood"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "고추장 달콤매콤 양념",
+          "name_en": "Sweet & mildly spicy gochujang sauce",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "대파·양배추",
+          "name_en": "Green onion & cabbage",
+          "diet_flags": [],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "SOY",
+        "WHEAT"
+      ],
+      "translations": {
+        "ko": {
+          "name": "쌀떡볶이",
+          "description": "밀떡 대신 쫀득하고 두툼한 100% 쌀떡을 사용해 어묵과 함께 달콤매콤한 고추장 양념에 조려낸 떡볶이입니다."
+        },
+        "en": {
+          "name": "Rice-Cake Tteokbokki (Ssal-tteokbokki)",
+          "description": "Thick, extra-chewy 100% rice cakes (not wheat cakes) and fish cakes simmered in a classic sweet-and-spicy gochujang sauce."
+        },
+        "ja": {
+          "name": "お米トッポッキ（サル・トッポッキ）",
+          "description": "小麦粉ではなくもちもちした米粉100%の餅と練り物を、甘辛いコチュジャンだれで煮込んだトッポッキです。"
+        },
+        "zh": {
+          "name": "大米辣炒年糕",
+          "description": "使用纯大米制成的厚实软糯年糕（非小麦年糕）与鱼饼，在经典甜辣辣椒酱中熬煮而成。"
+        }
+      }
+    },
+    {
+      "name_ko": "불떡볶이",
+      "romanization": "Bul-tteokbokki",
+      "category": "분식",
+      "spice_level": 3,
+      "ingredients": [
+        {
+          "name_ko": "떡볶이 떡",
+          "name_en": "Rice/wheat tteokbokki cakes",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "청양고추·매운 고춧가루 특제소스",
+          "name_en": "Fiery Cheongyang chili & hot pepper sauce",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "어묵",
+          "name_en": "Fish cake",
+          "diet_flags": [
+            "seafood"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "대파·삶은 달걀(선택)",
+          "name_en": "Green onion (optional boiled egg)",
+          "diet_flags": [],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "WHEAT",
+        "SOY"
+      ],
+      "translations": {
+        "ko": {
+          "name": "불떡볶이",
+          "description": "청양고추와 매운 고춧가루(또는 캡사이신 양념)를 듬뿍 넣어 일반 떡볶이보다 훨씬 화끈하고 강렬하게 매운 떡볶이입니다."
+        },
+        "en": {
+          "name": "Fiery Extra-Spicy Tteokbokki (Bul-tteokbokki)",
+          "description": "An intensely spicy version of tteokbokki made with hot Cheongyang chili peppers and fiery red pepper sauce—much hotter than standard tteokbokki."
+        },
+        "ja": {
+          "name": "激辛ブルトッポッキ",
+          "description": "青陽唐辛子や激辛唐辛子粉をたっぷり使った特製ソースで煮込んだ、通常のトッポッキよりはるかに辛い激辛トッポッキです。"
+        },
+        "zh": {
+          "name": "火辣炒年糕（特辣）",
+          "description": "加入大量青阳辣椒和特辣辣椒粉特调酱汁煮制，比普通辣炒年糕辛辣得多的特辣年糕。"
+        }
+      }
+    },
+    {
+      "name_ko": "로제떡볶이",
+      "romanization": "Roje-tteokbokki",
+      "category": "분식",
+      "spice_level": 1,
+      "ingredients": [
+        {
+          "name_ko": "떡볶이 떡",
+          "name_en": "Chewy rice/wheat cakes",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "생크림·우유 로제소스",
+          "name_en": "Creamy milk & chili rosé sauce",
+          "diet_flags": [
+            "dairy"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "베이컨·비엔나소시지",
+          "name_en": "Bacon & pork sausage",
+          "diet_flags": [
+            "pork",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "어묵·중국당면(선택)",
+          "name_en": "Fish cake & wide glass noodles",
+          "diet_flags": [
+            "seafood"
+          ],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "MILK",
+        "PORK",
+        "WHEAT",
+        "SOY"
+      ],
+      "translations": {
+        "ko": {
+          "name": "로제떡볶이",
+          "description": "매콤한 고추장 양념에 생크림과 우유를 더해 부드럽고 고소하게 만든 크림 떡볶이로, 베이컨이나 소시지가 주로 들어갑니다."
+        },
+        "en": {
+          "name": "Rosé Cream Tteokbokki",
+          "description": "Chewy rice cakes simmered in a mild, creamy pink sauce blending gochujang with heavy cream and milk, usually topped with bacon and pork sausage."
+        },
+        "ja": {
+          "name": "ロゼトッポッキ",
+          "description": "コチュジャンだれに生クリームと牛乳を加えてまろやかに仕上げたクリーム系トッポッキで、ベーコンやソーセージが入ることが多いです。"
+        },
+        "zh": {
+          "name": "奶油粉红辣炒年糕（罗杰年糕）",
+          "description": "在微辣辣椒酱中加入鲜奶油和牛奶调和而成的奶香年糕，通常会搭配培根和香肠。"
+        }
+      }
+    },
+    {
+      "name_ko": "참치김밥",
+      "romanization": "Chamchi-gimbap",
+      "category": "분식",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "참치",
+          "name_en": "Canned tuna",
+          "diet_flags": [
+            "seafood"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "마요네즈",
+          "name_en": "Mayonnaise (egg/soy)",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "깻잎",
+          "name_en": "Perilla leaf",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "김·쌀밥",
+          "name_en": "Dried laver & seasoned rice",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "달걀·단무지·당근·오이",
+          "name_en": "Egg, pickled radish, carrot & cucumber",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "EGG",
+        "SOY",
+        "SESAME"
+      ],
+      "translations": {
+        "ko": {
+          "name": "참치김밥",
+          "description": "마요네즈에 고소하게 버무린 참치와 향긋한 깻잎을 듬뿍 넣고, 달걀·단무지·채소와 함께 김으로 말아 썬 인기 김밥입니다."
+        },
+        "en": {
+          "name": "Tuna Mayo Gimbap",
+          "description": "Korean dried laver rice roll filled generously with creamy tuna-mayonnaise and fragrant perilla leaf alongside egg, pickled radish, and crisp vegetables."
+        },
+        "ja": {
+          "name": "ツナマヨキンパプ",
+          "description": "マヨネーズで和えたツナと香り豊かなエゴマの葉をたっぷり入れ、卵・たくあん・野菜と一緒に海苔で巻いた人気のキンパプです。"
+        },
+        "zh": {
+          "name": "金枪鱼蛋黄酱紫菜包饭",
+          "description": "在经典紫菜包饭中加入满满蛋黄酱拌金枪鱼和清香紫苏叶，配鸡蛋、腌萝卜和脆爽蔬菜卷制而成。"
+        }
+      }
+    },
+    {
+      "name_ko": "치즈김밥",
+      "romanization": "Chijeu-gimbap",
+      "category": "분식",
+      "spice_level": 0,
+      "ingredients": [
+        {
+          "name_ko": "체다치즈",
+          "name_en": "Cheddar cheese",
+          "diet_flags": [
+            "dairy"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "김·쌀밥",
+          "name_en": "Dried laver & seasoned rice",
+          "diet_flags": [],
+          "is_main": 1
+        },
+        {
+          "name_ko": "햄",
+          "name_en": "Pork ham",
+          "diet_flags": [
+            "pork",
+            "meat"
+          ],
+          "is_main": 1
+        },
+        {
+          "name_ko": "달걀·단무지·시금치·당근",
+          "name_en": "Egg, pickled radish, spinach & carrot",
+          "diet_flags": [
+            "egg"
+          ],
+          "is_main": 0
+        }
+      ],
+      "allergens": [
+        "MILK",
+        "PORK",
+        "EGG",
+        "SOY",
+        "SESAME"
+      ],
+      "translations": {
+        "ko": {
+          "name": "치즈김밥",
+          "description": "기본 김밥 재료에 고소하고 짭짤한 슬라이스 체다치즈를 넉넉히 넣어 부드러운 풍미를 살린 김밥입니다."
+        },
+        "en": {
+          "name": "Cheese Gimbap",
+          "description": "Korean dried laver rice roll adding rich sliced cheddar cheese to classic fillings of pork ham, egg, pickled radish, and vegetables."
+        },
+        "ja": {
+          "name": "チーズキンパプ",
+          "description": "定番の具材にコクのあるチェダーチーズをたっぷり加えて巻いた、まろやかな味わいのキンパプです。"
+        },
+        "zh": {
+          "name": "芝士紫菜包饭",
+          "description": "在火腿、鸡蛋、腌萝卜等经典配料基础上加入香浓切达芝士片卷制而成的紫菜包饭。"
+        }
+      }
+    }
+  ]
+}
