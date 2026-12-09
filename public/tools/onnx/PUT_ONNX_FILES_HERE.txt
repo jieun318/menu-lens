@@ -1,0 +1,20 @@
+이 폴더(public/tools/onnx/)에 브라우저 ONNX OCR(onnxruntime-web + PaddleOCR) 필수 파일을 배치하세요.
+모든 경로는 상대 경로(./tools/onnx/)로 자동 로드되며, Vercel 배포 시 정적 CDN에서 직접 서빙됩니다.
+
+[필수 파일 5종]
+1. ort.min.js
+   - onnxruntime-web 배포판(dist/)의 브라우저용 JS 파일 (예: ort.wasm.min.js 를 ort.min.js 로 배치해도 동작)
+2. ort-wasm*.wasm (+ onnxruntime-web 1.18+ 인 경우 짝이 되는 ort-wasm*.mjs)
+   - onnxruntime-web dist/ 의 WASM 런타임 파일(예: ort-wasm-simd-threaded.wasm / ort-wasm-simd-threaded.mjs 또는 ort-wasm-simd.wasm)
+3. det.onnx
+   - PaddleOCR 검출 모델 ONNX (예: RapidOCR 의 ch_PP-OCRv4_det_infer.onnx 또는 ch_PP-OCRv3_det_infer.onnx 를 det.onnx 로 이름 변경)
+4. rec.onnx
+   - PaddleOCR 한국어 인식 모델 ONNX (예: RapidOCR 의 korean_PP-OCRv3_rec_infer.onnx 또는 korean_PP-OCRv5_rec_infer.onnx 를 rec.onnx 로 이름 변경)
+5. korean_dict.txt
+   - 위 rec.onnx 모델과 짝이 맞는 한국어 문자 사전 파일(한 줄에 1글자)
+
+[구할 수 있는 공식 경로]
+- onnxruntime-web (dist/ 파일): https://www.npmjs.com/package/onnxruntime-web (또는 GitHub microsoft/onnxruntime)
+- PaddleOCR 한국어 ONNX 모델 + korean_dict.txt: https://github.com/RapidAI/RapidOCR (문서의 Model List -> ch_PP-OCRv4_det + korean_PP-OCRv3_rec / PP-OCRv5)
+
+* 참고: 이 파일들을 배치하지 않아도 기존 'Tesseract OCR' 모델은 즉시 정상 작동합니다.
