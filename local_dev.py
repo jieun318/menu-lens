@@ -1,5 +1,5 @@
 """
-배포 전 로컬 미리보기 서버 (Python 표준 라이브러리 전용)
+배포 전 로컬 미리보기 서버 (Python 표준 라이브러리 전용, 100% 상대 경로)
 - 실행: python local_dev.py --open
 - 접속: http://127.0.0.1:8000
 """
@@ -22,6 +22,8 @@ from app.config import PUBLIC_DIR
 
 mimetypes.add_type("application/wasm", ".wasm")
 mimetypes.add_type("application/javascript", ".js")
+mimetypes.add_type("application/javascript", ".mjs")
+mimetypes.add_type("application/octet-stream", ".onnx")
 
 HOST = "127.0.0.1"
 PORT = 8000
@@ -31,12 +33,20 @@ class LocalPreviewHandler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         send_options(self)
 
-    def do_GET(self):
+    def _serve_file(self, head_only: bool = False):
         path = urlparse(self.path).path
         if path == "/api/health":
+            if head_only:
+                self.send_response(200)
+                self.end_headers()
+                return
             send_json(self, build_health_payload())
             return
         if path == "/api/allergens":
+            if head_only:
+                self.send_response(200)
+                self.end_headers()
+                return
             send_json(self, build_allergens_payload())
             return
         if path == "/":
@@ -48,19 +58,31 @@ class LocalPreviewHandler(BaseHTTPRequestHandler):
         if not target.is_file():
             self.send_error(404, "Not found")
             return
+        ext = target.suffix.lower()
         mime, _ = mimetypes.guess_type(str(target))
-        if target.suffix.lower() == ".wasm":
+        if ext == ".wasm":
             mime = "application/wasm"
+        elif ext in (".js", ".mjs"):
+            mime = "application/javascript"
+        elif ext == ".onnx":
+            mime = "application/octet-stream"
         elif not mime:
             mime = "application/octet-stream"
         if mime.startswith("text/") or mime in ("application/javascript", "application/json"):
             mime += "; charset=utf-8"
-        raw = target.read_bytes()
+        size = target.stat().st_size
         self.send_response(200)
         self.send_header("Content-Type", mime)
-        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Content-Length", str(size))
         self.end_headers()
-        self.wfile.write(raw)
+        if not head_only:
+            self.wfile.write(target.read_bytes())
+
+    def do_HEAD(self):
+        self._serve_file(head_only=True)
+
+    def do_GET(self):
+        self._serve_file(head_only=False)
 
     def do_POST(self):
         path = urlparse(self.path).path

@@ -6,7 +6,7 @@ import time
 from http.server import BaseHTTPRequestHandler
 from typing import Any, Dict, Tuple
 
-from app.config import inspect_ocr_files
+from app.config import inspect_ocr_files, inspect_onnx_files
 from app.database import get_ai_calls_today, get_all_allergens, get_db_stats, init_db
 from app.env_loader import public_ai_status
 from app.menu_parser import parse_menu_text
@@ -25,7 +25,7 @@ def send_json(handler: BaseHTTPRequestHandler, data: Dict[str, Any], status: int
     if origin:
         handler.send_header("Access-Control-Allow-Origin", origin)
         handler.send_header("Vary", "Origin")
-    handler.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+    handler.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS, HEAD")
     handler.send_header("Access-Control-Allow-Headers", "Content-Type")
     handler.send_header("X-Content-Type-Options", "nosniff")
     handler.send_header("Referrer-Policy", "no-referrer")
@@ -42,7 +42,7 @@ def send_options(handler: BaseHTTPRequestHandler) -> None:
     if origin:
         handler.send_header("Access-Control-Allow-Origin", origin)
         handler.send_header("Vary", "Origin")
-    handler.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+    handler.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS, HEAD")
     handler.send_header("Access-Control-Allow-Headers", "Content-Type")
     handler.end_headers()
 
@@ -55,7 +55,14 @@ def build_health_payload() -> Dict[str, Any]:
     init_db()
     ai = dict(public_ai_status())
     ai["calls_today"] = get_ai_calls_today()
-    return {"status": "ok", "app": APP_ID, "db": get_db_stats(), "ocr": inspect_ocr_files(), "ai": ai}
+    return {
+        "status": "ok",
+        "app": APP_ID,
+        "db": get_db_stats(),
+        "ocr": inspect_ocr_files(),
+        "onnx_ocr": inspect_onnx_files(),
+        "ai": ai,
+    }
 
 
 def build_allergens_payload() -> Dict[str, Any]:
