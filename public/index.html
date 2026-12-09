@@ -39,6 +39,7 @@
     </nav>
 
     <main id="tab-scan" class="tab-panel active" role="tabpanel" aria-labelledby="tabbtn-scan">
+      <!-- 1. 메뉴판 사진 올리기 및 OCR 실행 -->
       <section class="card" aria-labelledby="h-photo">
         <h2 class="section-title" id="h-photo" data-i18n="secPhoto">1. 메뉴판 사진 올리기 (서버 미전송 · 기기 내부 처리)</h2>
         <div class="upload-actions">
@@ -79,6 +80,26 @@
         </div>
       </section>
 
+      <!-- 모델 선택 (1번 이미지 입력·실행과 2번 인식 결과 사이) -->
+      <section class="card model-select-card" id="ocrModelCard" aria-labelledby="h-model">
+        <div class="row-between">
+          <h2 class="section-title" id="h-model" data-i18n="secModelSelect">모델 선택</h2>
+          <span id="ocrModelBadge" class="badge badge-info">Tesseract OCR</span>
+        </div>
+        <div id="ocrModelButtons" class="model-select-group" role="group" aria-label="OCR 모델 선택" data-i18n-aria="modelSelectAria">
+          <button type="button" class="model-btn" data-ocr-engine="tesseract" aria-pressed="true">
+            <strong data-i18n="modelTesseractName">Tesseract OCR</strong>
+            <small data-i18n="modelTesseractSub">기존 경량 브라우저 OCR</small>
+          </button>
+          <button type="button" class="model-btn" data-ocr-engine="onnx" aria-pressed="false">
+            <strong data-i18n="modelOnnxName">ONNX OCR (PaddleOCR)</strong>
+            <small data-i18n="modelOnnxSub">onnxruntime-web · 고정확도</small>
+          </button>
+        </div>
+        <p id="ocrModelStatus" class="hint-text" role="status"></p>
+      </section>
+
+      <!-- 2. 인식된 메뉴 텍스트 -->
       <section class="card" aria-labelledby="h-text">
         <div class="row-between">
           <h2 class="section-title" id="h-text" data-i18n="secText">2. 인식된 메뉴 텍스트 (오타 직접 수정 가능)</h2>
@@ -151,6 +172,7 @@
   <script src="./web/seed_fallback.js"></script>
   <script src="./web/i18n.js"></script>
   <script src="./web/menu_parser.js"></script>
+  <script src="./web/onnx_ocr.js"></script>
   <script src="./web/app.js"></script>
 </body>
 </html>

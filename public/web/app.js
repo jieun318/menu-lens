@@ -1,11 +1,16 @@
 /**
- * 메뉴판 번역·재료 분석기 프런트엔드 (Vercel 배포용 Pure Vanilla JS)
+ * 메뉴판 번역·재료 분석기 프런트엔드 (Vercel 배포용 Pure Vanilla JS, 100% 상대 경로)
+ * - OCR 모델 선택 지원:
+ *     1) Tesseract OCR (기존 내장 ./tools/ocr/)
+ *     2) ONNX OCR (PaddleOCR + onnxruntime-web ./tools/onnx/)
  */
-const API_BASE = /^https?:$/.test(location.protocol) ? location.origin : "";
+const IS_HTTP = /^https?:$/.test(location.protocol);
+const relUrl = (relPath) => new URL(relPath, document.baseURI).href;
 const TRANSLATE_TIMEOUT_MS = 20000;
 const LOW_CONF_THRESHOLD = 60;
 const MAX_IMAGE_SIDE = 1400;
 const UI_LANGS = ["ko", "en", "ja", "zh"];
+const OCR_ENGINES = ["tesseract", "onnx"];
 
 const STORAGE_KEYS = {
   PREF: "menu_translator_pref_v3",
@@ -15,8 +20,11 @@ const STORAGE_KEYS = {
 
 const state = {
   serverOnline: false,
-  ocrReady: /^https?:$/.test(location.protocol),
+  ocrEngine: "tesseract", // "tesseract" | "onnx"
+  ocrReady: IS_HTTP,
   ocrMissing: [],
+  onnxReady: null, // null=확인중, true=준비됨, false=파일미배치
+  onnxMissing: [],
   health: undefined,
   lang: "ko",
   dietType: "none",
@@ -67,6 +75,7 @@ function applyI18n() {
   document.documentElement.setAttribute("lang", state.lang);
   document.title = `${T("appTitle")} (MenuLens)`;
   renderLangButtons();
+  renderOcrModelUi();
   updateEnhanceBtn();
   renderServerStatusBar();
 }
@@ -96,20 +105,84 @@ function setLang(lang) {
   }
 }
 
+// -------------------- OCR 모델 선택 (Tesseract OCR / ONNX OCR) --------------------
+function activeEngineLabel() {
+  return state.ocrEngine === "onnx" ? T("modelOnnxName") : T("modelTesseractName");
+}
+
+function renderOcrModelUi() {
+  document.querySelectorAll("#ocrModelButtons .model-btn").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.ocrEngine === state.ocrEngine));
+  });
+  const badge = $("ocrModelBadge");
+  if (badge) {
+    badge.textContent = activeEngineLabel();
+    badge.className = state.ocrEngine === "onnx" ? "badge badge-ai" : "badge badge-info";
+  }
+  const st = $("ocrModelStatus");
+  if (!st) return;
+  st.className = "hint-text";
+  if (state.ocrEngine === "tesseract") {
+    st.textContent = T("modelStatusTesseract");
+  } else if (state.onnxReady === null) {
+    st.textContent = T("modelStatusOnnxChecking");
+  } else if (state.onnxReady) {
+    st.className = "hint-text hint-ok";
+    st.textContent = T("modelStatusOnnxReady");
+  } else {
+    st.className = "hint-text hint-warn";
+    st.textContent = T("modelStatusOnnxMissing", { files: state.onnxMissing.join(", ") });
+  }
+}
+
+function setOcrEngine(engine) {
+  if (!OCR_ENGINES.includes(engine)) return;
+  state.ocrEngine = engine;
+  savePreferences();
+  renderOcrModelUi();
+  if (engine === "onnx" && IS_HTTP) {
+    checkOnnxAvailability().then(() => {
+      if (state.onnxReady && state.baseCanvas && window.ONNX_OCR) window.ONNX_OCR.preload();
+    });
+  } else if (engine === "tesseract" && state.baseCanvas) {
+    preloadOcrWorker();
+  }
+}
+
+async function checkOnnxAvailability() {
+  if (!IS_HTTP || !window.ONNX_OCR) {
+    state.onnxReady = false;
+    state.onnxMissing = ["tools/onnx/ort.min.js", "tools/onnx/det.onnx", "tools/onnx/rec.onnx", "tools/onnx/korean_dict.txt"];
+    renderOcrModelUi();
+    return false;
+  }
+  const res = await window.ONNX_OCR.checkFiles();
+  state.onnxReady = Boolean(res.ready);
+  state.onnxMissing = res.missing || [];
+  renderOcrModelUi();
+  return state.onnxReady;
+}
+
+// -------------------- 로컬 저장소 --------------------
 function loadPreferences() {
   state.lang = "ko";
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.PREF) || "{}");
     if (saved.dietType) state.dietType = saved.dietType;
     if (Array.isArray(saved.allergens)) state.allergens = saved.allergens;
+    if (OCR_ENGINES.includes(saved.ocrEngine)) state.ocrEngine = saved.ocrEngine;
   } catch (_) {}
   renderLangButtons();
+  renderOcrModelUi();
   const radio = document.querySelector(`input[name="dietType"][value="${CSS.escape(state.dietType)}"]`);
   if (radio) radio.checked = true;
 }
 
 function savePreferences() {
-  localStorage.setItem(STORAGE_KEYS.PREF, JSON.stringify({ dietType: state.dietType, allergens: state.allergens }));
+  localStorage.setItem(
+    STORAGE_KEYS.PREF,
+    JSON.stringify({ dietType: state.dietType, allergens: state.allergens, ocrEngine: state.ocrEngine })
+  );
 }
 function getFavorites() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.FAV) || "[]"); } catch (_) { return []; } }
 function saveFavorites(list) { localStorage.setItem(STORAGE_KEYS.FAV, JSON.stringify(list)); }
@@ -131,14 +204,14 @@ function renderServerStatusBar() {
 }
 
 async function checkServerHealth() {
-  if (!API_BASE) {
+  if (!IS_HTTP) {
     state.serverOnline = false;
     state.health = null;
     renderServerStatusBar();
     return;
   }
   try {
-    const res = await fetch(`${API_BASE}/api/health`, { signal: AbortSignal.timeout(4000) });
+    const res = await fetch(relUrl("./api/health"), { signal: AbortSignal.timeout(4000) });
     const data = res.ok ? await res.json() : null;
     if (data && data.app === "menu-translator") {
       state.serverOnline = true;
@@ -226,7 +299,11 @@ function handleImageFile(file, customHint) {
     $("ocrHint").textContent = customHint || T("imgCompressed");
     perf.preprocess_ms = r1(performance.now() - t0);
     updatePerfLine();
-    preloadOcrWorker();
+    if (state.ocrEngine === "onnx") {
+      if (state.onnxReady && window.ONNX_OCR) window.ONNX_OCR.preload();
+    } else {
+      preloadOcrWorker();
+    }
   };
   img.onerror = () => {
     URL.revokeObjectURL(url);
@@ -235,10 +312,10 @@ function handleImageFile(file, customHint) {
   img.src = url;
 }
 
-async function loadSampleMenuImage(sampleUrl) {
+async function loadSampleMenuImage(sampleRelPath) {
   showImageError("");
   try {
-    const res = await fetch(sampleUrl);
+    const res = await fetch(relUrl(sampleRelPath));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const blob = await res.blob();
     handleImageFile(blob, T("sampleImgLoaded"));
@@ -479,11 +556,12 @@ function resetCrop() {
   $("ocrHint").textContent = T("cropRestored");
 }
 
+// ==================== OCR 실행 (Tesseract OCR / ONNX OCR 분기) ====================
 function loadLocalTesseractScript() {
   return new Promise((resolve, reject) => {
     if (window.Tesseract) { resolve(); return; }
     const script = document.createElement("script");
-    script.src = `${API_BASE}/tools/ocr/tesseract.min.js`;
+    script.src = relUrl("./tools/ocr/tesseract.min.js");
     script.onload = () => resolve();
     script.onerror = () => reject(new Error("tools/ocr/tesseract.min.js 파일을 불러올 수 없습니다."));
     document.head.appendChild(script);
@@ -496,9 +574,9 @@ function getOcrWorker() {
       const t0 = performance.now();
       await loadLocalTesseractScript();
       const worker = await window.Tesseract.createWorker("kor", 1, {
-        workerPath: `${API_BASE}/tools/ocr/worker.min.js`,
-        corePath: `${API_BASE}/tools/ocr/tesseract-core.wasm.js`,
-        langPath: `${API_BASE}/tools/ocr/lang`,
+        workerPath: relUrl("./tools/ocr/worker.min.js"),
+        corePath: relUrl("./tools/ocr/tesseract-core.wasm.js"),
+        langPath: relUrl("./tools/ocr/lang"),
         gzip: false,
         cacheMethod: "none",
         logger: (m) => { if (state.ocrLogger) state.ocrLogger(m); },
@@ -511,7 +589,7 @@ function getOcrWorker() {
   return state.ocrWorkerPromise;
 }
 
-function canUseLocalOcr() { return /^https?:$/.test(location.protocol); }
+function canUseLocalOcr() { return IS_HTTP; }
 function preloadOcrWorker() { if (canUseLocalOcr()) getOcrWorker().catch(() => {}); }
 
 function extractOcrLines(data) {
@@ -521,6 +599,57 @@ function extractOcrLines(data) {
   const out = lines.map((l) => ({ text: String(l.text || "").trim(), conf: typeof l.confidence === "number" ? l.confidence : null })).filter((l) => l.text);
   if (out.length) return out;
   return String((data && data.text) || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean).map((text) => ({ text, conf: null }));
+}
+
+function applyOcrResultLines(lines, elapsedMs) {
+  const hint = $("ocrHint");
+  const engine = activeEngineLabel();
+  if (lines.length) {
+    $("menuTextarea").value = lines.map((l) => l.text).join("\n");
+    state.ocrLines = lines;
+    renderLowConf();
+    const low = lines.filter(isLowConf).length;
+    hint.textContent = low
+      ? T("ocrDoneLow", { engine, ms: elapsedMs, n: low })
+      : T("ocrDone", { engine, ms: elapsedMs });
+  } else {
+    state.ocrLines = [];
+    renderLowConf();
+    hint.textContent = T("ocrNone", { engine });
+  }
+}
+
+async function runTesseractOcr() {
+  const hint = $("ocrHint");
+  const reused = Boolean(state.ocrWorkerPromise) && perf.ocr_init_ms !== null;
+  hint.textContent = T("ocrLoading");
+  const worker = await getOcrWorker();
+  state.ocrLogger = (m) => { if (m.status === "recognizing text") hint.textContent = T("ocrProgress", { p: Math.round((m.progress || 0) * 100) }); };
+  const t0 = performance.now();
+  const result = await worker.recognize($("previewCanvas"));
+  perf.ocr_ms = r1(performance.now() - t0);
+  perf.ocr_runs.push({ engine: "tesseract", recognize_ms: perf.ocr_ms, init_ms: reused ? 0 : perf.ocr_init_ms, worker_reused: reused });
+  const lines = extractOcrLines(result && result.data);
+  applyOcrResultLines(lines, perf.ocr_ms);
+}
+
+async function runOnnxOcr() {
+  const hint = $("ocrHint");
+  const ready = state.onnxReady === true ? true : await checkOnnxAvailability();
+  if (!ready) {
+    hint.textContent = T("modelStatusOnnxMissing", { files: state.onnxMissing.join(", ") });
+    return;
+  }
+  const res = await window.ONNX_OCR.recognize($("previewCanvas"), (stage, p) => {
+    if (stage === "loading") hint.textContent = T("onnxLoading", { p });
+    else if (stage === "detecting") hint.textContent = T("onnxDetecting");
+    else if (stage === "recognizing") hint.textContent = T("onnxRecognizing", { p });
+  });
+  perf.ocr_init_ms = res.reused ? perf.ocr_init_ms : res.init_ms;
+  perf.ocr_ms = r1(res.det_ms + res.rec_ms);
+  perf.ocr_runs.push({ engine: "onnx", det_ms: res.det_ms, rec_ms: res.rec_ms, init_ms: res.init_ms, reused: res.reused });
+  const lines = (res.lines || []).map((l) => ({ text: l.text, conf: typeof l.conf === "number" ? l.conf : null }));
+  applyOcrResultLines(lines, perf.ocr_ms);
 }
 
 async function runLocalOcr() {
@@ -533,25 +662,10 @@ async function runLocalOcr() {
   if (state.cropMode) exitCropMode();
   drawCanvasImage();
   try {
-    const reused = Boolean(state.ocrWorkerPromise) && perf.ocr_init_ms !== null;
-    hint.textContent = T("ocrLoading");
-    const worker = await getOcrWorker();
-    state.ocrLogger = (m) => { if (m.status === "recognizing text") hint.textContent = T("ocrProgress", { p: Math.round((m.progress || 0) * 100) }); };
-    const t0 = performance.now();
-    const result = await worker.recognize($("previewCanvas"));
-    perf.ocr_ms = r1(performance.now() - t0);
-    perf.ocr_runs.push({ recognize_ms: perf.ocr_ms, init_ms: reused ? 0 : perf.ocr_init_ms, worker_reused: reused });
-    const lines = extractOcrLines(result && result.data);
-    if (lines.length) {
-      $("menuTextarea").value = lines.map((l) => l.text).join("\n");
-      state.ocrLines = lines;
-      renderLowConf();
-      const low = lines.filter(isLowConf).length;
-      hint.textContent = low ? T("ocrDoneLow", { ms: perf.ocr_ms, n: low }) : T("ocrDone", { ms: perf.ocr_ms });
+    if (state.ocrEngine === "onnx") {
+      await runOnnxOcr();
     } else {
-      state.ocrLines = [];
-      renderLowConf();
-      hint.textContent = T("ocrNone");
+      await runTesseractOcr();
     }
   } catch (err) {
     hint.textContent = T("ocrError", { msg: err && err.message ? err.message : err });
@@ -599,7 +713,7 @@ function updatePerfLine() {
   add("전처리", perf.preprocess_ms);
   add("보정", perf.warp_ms);
   if (perf.ocr_init_ms !== null) add("OCR초기화", perf.ocr_init_ms);
-  add("OCR", perf.ocr_ms);
+  add(`OCR(${state.ocrEngine})`, perf.ocr_ms);
   add("API", perf.translate_api_ms);
   add("렌더", perf.render_ms);
   $("perfLine").textContent = parts.length ? `[성능] ${parts.join(" · ")}` : "";
@@ -688,11 +802,11 @@ async function translateMenu(opts) {
   let items = [], notice = "";
   perf.translate_api_ms = perf.server_elapsed_ms = null;
 
-  if (API_BASE) {
+  if (IS_HTTP) {
     const body = JSON.stringify({ raw_text: rawText, lang: reqLang });
     const tApi = performance.now();
     try {
-      const res = await fetch(`${API_BASE}/api/translate`, {
+      const res = await fetch(relUrl("./api/translate"), {
         method: "POST", headers: { "Content-Type": "application/json" }, body,
         signal: AbortSignal.timeout(TRANSLATE_TIMEOUT_MS),
       });
@@ -918,9 +1032,11 @@ document.addEventListener("DOMContentLoaded", () => {
   renderAllergenGrid();
   renderHistoryAndFavorites();
   checkServerHealth();
+  checkOnnxAvailability();
 
   document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
   document.querySelectorAll("#langButtons .lang-btn").forEach((btn) => btn.addEventListener("click", () => setLang(btn.dataset.lang)));
+  document.querySelectorAll("#ocrModelButtons .model-btn").forEach((btn) => btn.addEventListener("click", () => setOcrEngine(btn.dataset.ocrEngine)));
   document.querySelectorAll('input[name="dietType"]').forEach((r) => r.addEventListener("change", (e) => { state.dietType = e.target.value; savePreferences(); renderMenuCards(); }));
   $("hideConflictToggle").addEventListener("change", (e) => { state.hideConflict = e.target.checked; renderMenuCards(); });
 
